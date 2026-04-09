@@ -1,7 +1,7 @@
 library(tibble)
 library(emmeans)
 library(dplyr)
-
+library(cowplot)
 library(tidyr)
 library(stringr)
 library(ggplot2)
@@ -227,17 +227,17 @@ graph_vo2= graph_vo2+
           color = "black")    
 
 #adding standard_theme
- standard_theme = theme_minimal() +
+standard_theme = theme_minimal() +
   theme(
-    text = element_text(family = "Times New Roman", size = 12),  
-    axis.title.x = element_text(family = "Times New Roman", size = 12),
+    text = element_text(family = "serif", size = 12),
+    axis.title.x = element_text(family = "serif", size = 12),
     axis.title.y = element_text(
-      family = "Times New Roman", size = 12,
-      margin = margin(t = 0, r = 10, b = 0, l = 0)  
-    ),    axis.text = element_text(family = "Times New Roman", size = 11),   
-  panel.grid.major.x = element_blank(),
-  legend.position="none"
-
+      family = "serif", size = 12,
+      margin = margin(t = 0, r = 10, b = 0, l = 0)
+    ),
+    axis.text = element_text(family = "serif", size = 11),
+    panel.grid.major.x = element_blank(),
+    legend.position="none"
   )
 
   graph_dist_yoyo = graph_dist_yoyo +
@@ -245,9 +245,47 @@ graph_vo2= graph_vo2+
 
  graph_vo2= graph_vo2+
   standard_theme
-##adding tags
-figure4 <- (graph_dist_yoyo | graph_vo2) + 
-     plot_annotation(tag_levels = "A") 
+
+
+plots =  (graph_dist_yoyo | graph_vo2) +
+  plot_annotation(tag_levels = "A") 
+
+legend <- get_legend(
+  graph_vo2 +
+    theme(
+      legend.position = "top",
+      legend.direction = "horizontal",
+      legend.title = element_blank(),
+      
+      legend.background = element_rect(
+        color = "black",
+        fill = "white",
+        linewidth = 0.25
+      ),
+    legend.spacing.y = unit(0.05, "cm"),
+      legend.key.height = unit(0.35, "cm")
+    ) +
+    guides(
+      color = guide_legend(
+        ncol = 1,
+        override.aes = list(
+          size = 2,
+          linetype = 1
+        )
+      )
+   
+    )
+)
+
+figure4 <- ggdraw() +
+  draw_plot(plots) +
+  draw_plot(legend,
+            x = 0.05,   # horizontal
+            y = 0.8,  # vertical
+            width = 0.3,
+            height = 0.06)
+
+
 
 
 ######figura5: mas, mss, asr
@@ -424,7 +462,7 @@ df_emmean$group <- factor(df_emmean$group, levels = c("IEH", "NOR"))
 
      labs(title = NULL,
          x = "Week",
-          y = expression("Anaerobic speed reserve(km·h"^{-1}*")")) 
+          y = expression("Anaerobic speed reserve (km·h"^{-1}*")")) 
  
      
 }
@@ -493,17 +531,18 @@ graph_asr= graph_asr+
           color = "black")    
 
 #adding standard_theme
- standard_theme = theme_minimal() +
+ 
+standard_theme = theme_minimal() +
   theme(
-    text = element_text(family = "Times New Roman", size = 12),  
-    axis.title.x = element_text(family = "Times New Roman", size = 12),
+    text = element_text(family = "serif", size = 12),
+    axis.title.x = element_text(family = "serif", size = 12),
     axis.title.y = element_text(
-      family = "Times New Roman", size = 12,
-      margin = margin(t = 0, r = 10, b = 0, l = 0)  
-    ),    axis.text = element_text(family = "Times New Roman", size = 11),   
-  panel.grid.major.x = element_blank(),
-  legend.position="none"
-
+      family = "serif", size = 12,
+      margin = margin(t = 0, r = 10, b = 0, l = 0)
+    ),
+    axis.text = element_text(family = "serif", size = 11),
+    panel.grid.major.x = element_blank(),
+    legend.position="none"
   )
 
   graph_mas = graph_mas +
@@ -514,9 +553,31 @@ graph_mss = graph_mss +
 
  graph_asr= graph_asr+
   standard_theme
-##adding tags
-figure5 <- (graph_mas | graph_mss | graph_asr) + 
+
+plots5 =  (graph_mas | graph_mss | graph_asr) + 
      plot_annotation(tag_levels = "A") 
+
+legend5 <- get_legend(
+  graph_mas +
+    theme(
+      legend.position = "top",legend.direction = "horizontal",legend.title = element_blank(),
+      legend.background = element_rect(color = "black",fill = "white",linewidth = 0.25),
+      
+    legend.spacing.y = unit(0.05, "cm"),
+      legend.key.height = unit(0.35, "cm")
+    ) +
+    guides(
+      color = guide_legend(ncol = 1,override.aes = list(size = 2,linetype = 1))   
+    )
+)
+
+figure5 <- ggdraw() +
+  draw_plot(plots5) +
+  draw_plot(legend5,
+            x = 0.0001,   # horizontal
+            y = 0.85,  # vertical
+            width = 0.3,
+            height = 0.06)
 
 
 
@@ -763,17 +824,18 @@ graph_best_time_rsa= graph_best_time_rsa+
           color = "black")    
 
 #adding standard_theme
- standard_theme = theme_minimal() +
+#adding standard_theme
+standard_theme = theme_minimal() +
   theme(
-    text = element_text(family = "Times New Roman", size = 12),  
-    axis.title.x = element_text(family = "Times New Roman", size = 12),
+    text = element_text(family = "serif", size = 12),
+    axis.title.x = element_text(family = "serif", size = 12),
     axis.title.y = element_text(
-      family = "Times New Roman", size = 12,
-      margin = margin(t = 0, r = 10, b = 0, l = 0)  
-    ),    axis.text = element_text(family = "Times New Roman", size = 11),   
-  panel.grid.major.x = element_blank(),
-  legend.position="none"
-
+      family = "serif", size = 12,
+      margin = margin(t = 0, r = 10, b = 0, l = 0)
+    ),
+    axis.text = element_text(family = "serif", size = 11),
+    panel.grid.major.x = element_blank(),
+    legend.position="none"
   )
 
   graph_best_time_rsa = graph_best_time_rsa +
@@ -784,9 +846,32 @@ graph_mean_time_rsa = graph_mean_time_rsa +
 
  graph_sprint_dec= graph_sprint_dec+
   standard_theme
-##adding tags
-figure6 <- (graph_best_time_rsa | graph_mean_time_rsa | graph_sprint_dec) + 
+
+plots6 =  (graph_best_time_rsa | graph_mean_time_rsa | graph_sprint_dec)+ 
      plot_annotation(tag_levels = "A") 
+
+legend6 <- get_legend(
+  graph_best_time_rsa +
+    theme(
+      legend.position = "top",legend.direction = "horizontal",legend.title = element_blank(),
+      legend.background = element_rect(color = "black",fill = "white",linewidth = 0.25),
+    legend.spacing.y = unit(0.05, "cm"),
+      legend.key.height = unit(0.35, "cm")
+    ) +
+    guides(
+      color = guide_legend(ncol = 1,override.aes = list(size = 2,linetype = 1))   
+    )
+)
+
+figure6 <- ggdraw() +
+  draw_plot(plots6) +
+  draw_plot(legend6,
+            x = 0.45,   # horizontal
+            y = 0.85,  # vertical
+            width = 0.3,
+            height = 0.06)
+
+
 
 
 
@@ -962,20 +1047,20 @@ graph_best_cmj= graph_best_cmj+
           position = position_dodge(width = 0.3),
           size = 4,
           color = "black")    
-
 #adding standard_theme
- standard_theme = theme_minimal() +
+standard_theme = theme_minimal() +
   theme(
-    text = element_text(family = "Times New Roman", size = 12),  
-    axis.title.x = element_text(family = "Times New Roman", size = 12),
+    text = element_text(family = "serif", size = 12),
+    axis.title.x = element_text(family = "serif", size = 12),
     axis.title.y = element_text(
-      family = "Times New Roman", size = 12,
-      margin = margin(t = 0, r = 10, b = 0, l = 0)  
-    ),    axis.text = element_text(family = "Times New Roman", size = 11),   
-  panel.grid.major.x = element_blank(),
-  legend.position="none"
-
+      family = "serif", size = 12,
+      margin = margin(t = 0, r = 10, b = 0, l = 0)
+    ),
+    axis.text = element_text(family = "serif", size = 11),
+    panel.grid.major.x = element_blank(),
+    legend.position="none"
   )
+
 
   graph_best_hj = graph_best_hj +
     standard_theme
@@ -984,9 +1069,30 @@ graph_best_cmj= graph_best_cmj+
 
  graph_best_cmj= graph_best_cmj+
   standard_theme
-##adding tags
-figure7 <- (graph_best_hj | graph_best_cmj) + 
+
+plots7 =  (graph_best_hj | graph_best_cmj)+ 
      plot_annotation(tag_levels = "A") 
+
+legend7 <- get_legend(
+  graph_best_hj +
+    theme(
+      legend.position = "top",legend.direction = "horizontal",legend.title = element_blank(),
+      legend.background = element_rect(color = "black",fill = "white",linewidth = 0.25),
+    legend.spacing.y = unit(0.05, "cm"),
+      legend.key.height = unit(0.35, "cm")
+    ) +
+    guides(
+      color = guide_legend(ncol = 1,override.aes = list(size = 2,linetype = 1))   
+    )
+)
+
+figure7 <- ggdraw() +
+  draw_plot(plots7) +
+  draw_plot(legend7,
+            x = 0.02,   # horizontal
+            y = 0.87,  # vertical
+            width = 0.3,
+            height = 0.06)
 
 
 
